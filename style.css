@@ -822,13 +822,13 @@ section + section { border-top: 1px solid var(--border); }
 #skills .slayout {
   display: flex;
   gap: 2rem;
-  align-items: flex-start;
+  align-items: center;
 }
 
 /* Orbit */
 .orbit {
   position: relative;
-  width: 300px; height: 300px;
+  width: 360px; height: 360px;
   flex-shrink: 0;
 }
 .oring {
@@ -973,7 +973,7 @@ section + section { border-top: 1px solid var(--border); }
   letter-spacing: .15em;
   text-transform: uppercase;
   color: var(--muted2);
-  margin: .65rem 0 .5rem;
+  margin: 2rem 0 .5rem;
 }
 .pills { display: flex; flex-wrap: wrap; gap: .35rem; }
 .pill {
@@ -1392,6 +1392,188 @@ section + section { border-top: 1px solid var(--border); }
 }
 .cs-e { background:rgba(57,255,20,.1);  color:var(--green); border:1px solid rgba(57,255,20,.22); }
 .cs-p { background:rgba(255,183,3,.1);  color:var(--amber); border:1px solid rgba(255,183,3,.22); }
+.cs-l { background:rgba(0,229,255,.1);  color:var(--cyan);  border:1px solid rgba(0,229,255,.22); }
+
+/* ============================================================
+   WRITING CARD
+   ============================================================ */
+.writing-card {
+  display: flex;
+  gap: 1.4rem;
+  align-items: flex-start;
+  padding: 1.25rem 1.4rem;
+  border-radius: 12px;
+  transition: all .3s var(--ease);
+}
+.writing-card:hover {
+  border-color: rgba(0,229,255,.35);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 40px rgba(0,0,0,.4), 0 0 20px rgba(0,229,255,.08);
+}
+.wcard-icon {
+  font-size: 2.2rem;
+  line-height: 1;
+  flex-shrink: 0;
+  margin-top: .1rem;
+}
+.wcard-body { flex: 1; }
+.wcard-title {
+  font-family: var(--font-h);
+  font-size: .85rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: .03em;
+  line-height: 1.35;
+  margin-bottom: .55rem;
+}
+.wcard-desc {
+  font-size: .76rem;
+  line-height: 1.75;
+  color: var(--muted2);
+  margin-bottom: .75rem;
+  max-width: 680px;
+}
+.wcard-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem;
+}
+.wcard-tag {
+  font-family: var(--font-m);
+  font-size: .58rem;
+  letter-spacing: .04em;
+  padding: .18rem .52rem;
+  border-radius: 3px;
+  color: var(--muted2);
+  background: var(--glass);
+  border: 1px solid var(--border2);
+}
+.wcard-status {
+  font-size: .62rem;
+  color: var(--amber);
+  letter-spacing: .02em;
+  margin-left: .2rem;
+}
+
+/* ============================================================
+   SOCIAL PROOF
+   ============================================================ */
+#social-proof {
+  background: linear-gradient(180deg,transparent,rgba(124,58,237,.015),transparent);
+}
+.sp-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+.sp-card {
+  padding: 1.4rem 1.5rem 1.1rem;
+  border-radius: 14px;
+  background: var(--glass);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border2);
+  position: relative;
+  overflow: hidden;
+  transition: all .3s var(--ease);
+}
+.sp-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(124,58,237,.04), transparent);
+  opacity: 0;
+  transition: opacity .3s;
+}
+.sp-card:hover::before { opacity: 1; }
+.sp-card:hover {
+  border-color: rgba(124,58,237,.4);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0,0,0,.4), 0 0 20px rgba(124,58,237,.09);
+}
+.sp-quote {
+  font-family: Georgia, serif;
+  font-size: 4rem;
+  line-height: .7;
+  color: var(--purple);
+  opacity: .35;
+  margin-bottom: .6rem;
+  user-select: none;
+}
+.sp-text {
+  font-size: .78rem;
+  line-height: 1.8;
+  color: var(--muted2);
+  margin-bottom: 1rem;
+  font-style: italic;
+}
+.sp-author {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  margin-bottom: .8rem;
+}
+.sp-av {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--purple), var(--pink));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-h);
+  font-size: .54rem;
+  font-weight: 700;
+  color: #fff;
+  flex-shrink: 0;
+  box-shadow: 0 0 12px rgba(124,58,237,.3);
+}
+.sp-name {
+  font-family: var(--font-h);
+  font-size: .64rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: .03em;
+  margin-bottom: .15rem;
+}
+.sp-role { font-size: .58rem; color: var(--muted); letter-spacing: .04em; }
+.sp-add-cta { border-top: 1px solid var(--border); padding-top: .7rem; }
+.sp-link {
+  font-size: .6rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--purple);
+  opacity: .7;
+  transition: opacity .2s;
+}
+.sp-link:hover { opacity: 1; text-decoration: underline; }
+
+.sp-nudge {
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+  padding: .85rem 1.1rem;
+  border-radius: 10px;
+  background: rgba(124,58,237,.04);
+  border: 1px solid rgba(124,58,237,.15);
+}
+.sp-nudge-ico { font-size: 1.3rem; flex-shrink: 0; }
+.sp-nudge-text {
+  font-size: .72rem;
+  color: var(--muted2);
+  line-height: 1.6;
+}
+.sp-nudge-text a {
+  color: var(--purple);
+  font-weight: 700;
+  transition: color .2s;
+}
+.sp-nudge-text a:hover { color: var(--pink); }
+
+@media (max-width: 768px) {
+  .sp-grid { grid-template-columns: 1fr; }
+  .writing-card { flex-direction: column; gap: .75rem; }
+}
 
 /* ============================================================
    CONTACT
@@ -1649,7 +1831,7 @@ footer {
   #about .ag { grid-template-columns:1fr; gap:1.5rem; }
   #about .ag .avwrap { flex-direction:row; flex-wrap:wrap; justify-content:center; }
   #skills .slayout { flex-direction:column; }
-  .orbit { width:260px; height:260px; margin:0 auto; }
+  .orbit { width:280px; height:280px; margin:0 auto; }
   #education .eg,
   #contact .cg { grid-template-columns:1fr; gap:1.25rem; }
   .pg3 { grid-template-columns:1fr 1fr; }
